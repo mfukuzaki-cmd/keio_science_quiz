@@ -3482,10 +3482,10 @@
    "hint": "カラマツは、短い枝の先から葉がふさのように出ます。",
    "rationale": "カラマツは、短い枝の先に20〜30本ほどの短い葉が束になってつきます。アカマツは長い葉が2本ずつ組になり、ヒノキは小さなうろこのような葉が重なった平たい枝、スギは短く先のとがった葉が枝にびっしりつきます。",
    "optionFigures": [
-    "figs/needle_karamatsu.svg",
-    "figs/needle_akamatsu.svg",
-    "figs/needle_hinoki.svg",
-    "figs/needle_sugi.svg"
+    "figs/ai_r_karamatsu.jpg",
+    "figs/ai_leaf_akamatsu.jpg",
+    "figs/ai_r_hinoki.jpg",
+    "figs/ai_r_sugi.jpg"
    ]
   },
   {
@@ -3503,10 +3503,10 @@
    "hint": "花粉症の原因になる木です。葉は短く、さわるとチクチクします。",
    "rationale": "スギは、短く先のとがった葉が、枝のまわりにびっしりとつきます。ヒノキは葉が小さなうろこ状で平たく、さわってもチクチクしません。",
    "optionFigures": [
-    "figs/needle_sugi.svg",
-    "figs/needle_karamatsu.svg",
-    "figs/needle_akamatsu.svg",
-    "figs/needle_hinoki.svg"
+    "figs/ai_r_sugi.jpg",
+    "figs/ai_r_karamatsu.jpg",
+    "figs/ai_leaf_akamatsu.jpg",
+    "figs/ai_r_hinoki.jpg"
    ]
   },
   {
