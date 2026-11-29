@@ -49,6 +49,10 @@ th{background:var(--main2);font-size:13px;color:var(--sub)}
 .note{font-size:13px;color:var(--sub)}
 .miss{font-size:15px;border-left:4px solid var(--ng);padding:6px 10px;background:#fff;margin-bottom:8px;border-radius:6px}
 .hidden{display:none}
+.legend{display:flex;gap:16px;justify-content:center;font-size:13px;color:var(--sub);margin-top:4px}
+.legend i{display:inline-block;width:12px;height:12px;border:2px solid;border-radius:3px;vertical-align:-2px;margin-right:4px}
+.weak{display:flex;justify-content:space-between;align-items:center;background:#fff;border-radius:10px;padding:10px 12px;margin-bottom:8px;border-left:4px solid var(--ng)}
+.mini{background:var(--main);color:#fff;border-radius:8px;padding:6px 12px;font-size:14px;font-weight:700}
 </style>
 </head>
 <body>
@@ -159,7 +163,17 @@ function stats(){
   var h='<header><h1>成績</h1><button class="link" onclick="home()">もどる</button></header>';
   var streak=0;for(var i=0;;i++){if(S.days.indexOf(today(-i))>=0)streak++;else if(i>0)break;if(i>400)break}
   h+='<p>学習した日：<b>'+S.days.length+'日</b>（連続 '+streak+'日）</p>';
-  h+='<table><tr><th>分野</th><th>解いた</th><th>正答率</th><th>おぼえた</th></tr>';
+  var st=domainStats();
+  h+='<div class="card">'+radar(st)+'<div class="legend"><span><i style="background:rgba(31,111,92,.35);border-color:#1f6f5c"></i>正答率</span><span><i style="background:rgba(232,145,40,.3);border-color:#e89128"></i>おぼえた割合</span></div>'+
+     '<p class="note">正答率は、解いた回数が'+MIN_N+'回未満の分野では参考値です（グラフでは灰色の分野名）。</p></div>';
+  var weak=st.filter(function(s){return s.n>=MIN_N}).sort(function(a,b){return a.rate-b.rate}).slice(0,3);
+  h+='<h2>苦手分野（正答率が低い順）</h2>';
+  if(weak.length){weak.forEach(function(s,i){
+    h+='<div class="weak"><span><b>'+(i+1)+'. '+esc(s.d)+'</b>　正答率 '+Math.round(s.rate*100)+'%</span><button class="mini" onclick="start(\''+s.d+'\')">練習する</button></div>';});
+  }else{h+='<p class="note">各分野を'+MIN_N+'回以上解くと表示されます。</p>'}
+  var untouched=st.filter(function(s){return s.n===0}).map(function(s){return s.d});
+  if(untouched.length)h+='<p class="note">まだ解いていない分野：'+untouched.map(esc).join('、')+'</p>';
+  h+='<h2>分野別の記録</h2><table><tr><th>分野</th><th>解いた</th><th>正答率</th><th>おぼえた</th></tr>';
   DOMAINS.concat(['合計']).forEach(function(d){
     var pool=d==='合計'?DB:DB.filter(function(q){return q.domain===d});
     var n=0,c=0,seen=0,mem=0;pool.forEach(function(q){var r=rec(q.id);if(r){seen++;n+=r.n;c+=r.c;if(r.box>=2)mem++}});
@@ -171,6 +185,33 @@ function stats(){
   h+='<h2>データ</h2><p class="note">記録はこの端末のブラウザに保存されています。ホーム画面に追加して使うと記録が消えにくくなります。</p>';
   h+='<button class="link" onclick="resetAll()">記録をすべて消す</button>';
   $(h);
+}
+var MIN_N=5;
+function domainStats(){
+  return DOMAINS.map(function(d){
+    var pool=DB.filter(function(q){return q.domain===d}),n=0,c=0,mem=0;
+    pool.forEach(function(q){var r=rec(q.id);if(r){n+=r.n;c+=r.c;if(r.box>=2)mem++}});
+    return {d:d,n:n,rate:n?c/n:0,mem:pool.length?mem/pool.length:0};
+  });
+}
+// レーダーチャート（外部ライブラリなしのSVG）
+function radar(st){
+  var W=340,H=320,cx=W/2,cy=H/2+4,R=110,k=st.length;
+  function pt(i,v){var a=-Math.PI/2+2*Math.PI*i/k;return [cx+R*v*Math.cos(a),cy+R*v*Math.sin(a)]}
+  function poly(vals){return vals.map(function(v,i){var p=pt(i,v);return p[0].toFixed(1)+','+p[1].toFixed(1)}).join(' ')}
+  var s='<svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="分野別レーダーチャート">';
+  [0.25,0.5,0.75,1].forEach(function(g){s+='<polygon points="'+poly(st.map(function(){return g}))+'" fill="none" stroke="#ddd"/>'});
+  st.forEach(function(x,i){var p=pt(i,1);s+='<line x1="'+cx+'" y1="'+cy+'" x2="'+p[0]+'" y2="'+p[1]+'" stroke="#ddd"/>'});
+  [50,100].forEach(function(g){s+='<text x="'+(cx+3)+'" y="'+(cy-R*g/100+11)+'" font-size="9" fill="#aaa">'+g+'%</text>'});
+  s+='<polygon points="'+poly(st.map(function(x){return x.mem}))+'" fill="rgba(232,145,40,.3)" stroke="#e89128" stroke-width="2"/>';
+  s+='<polygon points="'+poly(st.map(function(x){return x.rate}))+'" fill="rgba(31,111,92,.35)" stroke="#1f6f5c" stroke-width="2"/>';
+  st.forEach(function(x,i){var p=pt(i,x.rate);if(x.n)s+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="3" fill="#1f6f5c"/>'});
+  st.forEach(function(x,i){var p=pt(i,1.24);var anchor=Math.abs(p[0]-cx)<8?'middle':(p[0]>cx?'start':'end');
+    var few=x.n<MIN_N;
+    s+='<text x="'+p[0]+'" y="'+(p[1]-2)+'" text-anchor="'+anchor+'" font-size="13" font-weight="700" fill="'+(few?'#999':'#222')+'">'+esc(x.d)+'</text>';
+    s+='<text x="'+p[0]+'" y="'+(p[1]+13)+'" text-anchor="'+anchor+'" font-size="11" fill="#1f6f5c">'+(x.n?Math.round(x.rate*100)+'%':'未')+'</text>';
+  });
+  return s+'</svg>';
 }
 function clearFlags(){if(confirm('報告をクリアしますか？')){S.flags=[];save();stats()}}
 function resetAll(){if(confirm('学習の記録をすべて消します。よろしいですか？')){S={q:{},days:[],flags:[]};save();home()}}
