@@ -3574,14 +3574,15 @@
    "question": "図は、東京で北の空を見たときの星の並びです。Xの北極星を見つけるには、北斗七星のどの2つの星を結んだ線をのばせばよいですか。",
    "options": [
     "アとイ",
-    "ウとエ",
     "イとウ",
+    "ウとエ",
     "アとエ"
    ],
    "answerIndex": 0,
    "hint": "ひしゃくの水をくむ部分の、先のほうにある2つの星です。",
    "rationale": "北斗七星のひしゃくの先にあるアとイの2つの星を結び、アからイの向きに、その間かくの約5倍のばすと北極星が見つかります。カシオペヤ座からも北極星を見つけることができます。",
-   "figure": "figs/sky_north.svg"
+   "figure": "figs/sky_north.svg",
+   "fixedOrder": true
   },
   {
    "id": "S0238",
@@ -3597,7 +3598,8 @@
    "answerIndex": 0,
    "hint": "太陽と同じ方向にあるときが新月です。月は図の矢印の向きに回ります。",
    "rationale": "エは太陽と同じ方向なので新月です。そこから矢印の向きに回って、アで上弦の月、イで満月、ウで下弦の月になります。",
-   "figure": "figs/moon_orbit.svg"
+   "figure": "figs/moon_orbit.svg",
+   "fixedOrder": true
   },
   {
    "id": "S0239",
@@ -3605,15 +3607,16 @@
    "source": "オリジナル",
    "question": "図は、昆虫のからだを、あしとはねをかかずに横から見たものです。あしとはねがついているのはどの部分ですか。",
    "options": [
-    "B",
     "A",
+    "B",
     "C",
     "AとC"
    ],
-   "answerIndex": 0,
+   "answerIndex": 1,
    "hint": "からだの3つの部分のうち、真ん中の部分です。",
    "rationale": "Aは頭で、目・しょっ角・口があります。Bは胸で、あし6本とはねがついています。Cは腹で、いくつかの節に分かれていて、呼吸のための気門があります。",
-   "figure": "figs/insect_parts.svg"
+   "figure": "figs/insect_parts.svg",
+   "fixedOrder": true
   },
   {
    "id": "S0240",
@@ -3694,6 +3697,23 @@
     "figs/ai_q2_ichou.jpg",
     "figs/ai_q2_sakura.jpg"
    ]
+  },
+  {
+   "id": "S0244",
+   "domain": "植物",
+   "source": "過去問頻出（2013 ドングリ）",
+   "question": "ドングリから根が出てくるのは、図のア〜ウのどの部分ですか。",
+   "options": [
+    "ア",
+    "イ",
+    "ウ",
+    "決まっていない（どこからでも出る）"
+   ],
+   "answerIndex": 0,
+   "hint": "ウは、ぼうし（殻斗）がついていた跡です。",
+   "rationale": "ドングリの根は、とがった先（ア）から出てきます。根が先に出て土の中にのび、そのあと芽が出てきます。ウは、ぼうし（殻斗）がついていた跡です。",
+   "figure": "figs/ai_q3_donguri_root.jpg",
+   "fixedOrder": true
   }
  ]
 }

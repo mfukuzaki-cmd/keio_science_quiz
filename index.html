@@ -126,7 +126,7 @@ function begin(list,label){
 
 function show(){
   var q=cur.list[cur.i];
-  var order=shuffle([0,1,2,3]);
+  var order=q.fixedOrder?[0,1,2,3]:shuffle([0,1,2,3]);
   cur.order=order;cur.answered=false;
   var h='<div class="meta"><span>'+esc(cur.label)+'　'+(cur.i+1)+' / '+cur.list.length+'</span><span><span class="tag">'+esc(q.domain)+'</span>'+(hasFig(q)?'<span class="figtag">図</span>':'')+'</span></div>';
   h+='<div class="card"><div class="qtext">'+esc(q.question)+'</div>';
